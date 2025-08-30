@@ -134,7 +134,7 @@ def main():
     
     # Configuration
     target_ip = "8.8.8.8"  # Google DNS - aparecerá en Wireshark
-    secret_data = "Djxdqwh fror fror"  # Mensaje cifrado con César
+    secret_data = "Fulswrjudild XGS"  # Mensaje cifrado con César
     
     try:
         sender = StealthICMPSender()

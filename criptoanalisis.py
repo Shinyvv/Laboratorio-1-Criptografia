@@ -90,10 +90,6 @@ class CriptoanalisisCesar:
         return 0.3 <= ratio_vocales <= 0.6
 
     def analizar_mensaje(self, mensaje_cifrado):
-        """Analiza el mensaje interceptado con todos los corrimientos posibles"""
-        print("=" * 80)
-        print("🔍 CRIPTOANÁLISIS DEL MENSAJE INTERCEPTADO")
-        print("=" * 80)
         print(f"📨 Mensaje interceptado: '{mensaje_cifrado}'")
         print(f"📊 Longitud: {len(mensaje_cifrado)} caracteres")
         print("\n🔄 Probando todos los corrimientos posibles (0-25):")
@@ -129,16 +125,9 @@ class CriptoanalisisCesar:
         
         # Encontrar el mejor resultado
         mejor_resultado = max(resultados, key=lambda x: x['puntuacion_total'])
-        
-        print("\n" + "=" * 80)
-        print("🎯 ANÁLISIS COMPLETADO")
-        print("=" * 80)
-        
+    
         # Mostrar top 3 candidatos
         resultados_ordenados = sorted(resultados, key=lambda x: x['puntuacion_total'], reverse=True)
-        
-        print("\n🏆 TOP 3 CANDIDATOS MÁS PROBABLES:")
-        print("-" * 50)
         
         for i, resultado in enumerate(resultados_ordenados[:3]):
             color = "🟢" if i == 0 else "🟡" if i == 1 else "🟠"
@@ -151,33 +140,18 @@ class CriptoanalisisCesar:
         print("🎉 MENSAJE MÁS PROBABLE:")
         print(f"🟢 Corrimiento: {mejor_resultado['corrimiento']}")
         print(f"🟢 Mensaje original: '{mejor_resultado['mensaje']}'")
-        print(f"🟢 Puntuación: {mejor_resultado['puntuacion_total']:.1f}")
         
         return mejor_resultado
 
 def main():
     # Mensaje interceptado del canal encubierto ICMP
-    mensaje_interceptado = "Djxdqwh fror fror"
-    
-    print("🔐 PROGRAMA DE CRIPTOANÁLISIS - LABORATORIO DE CRIPTOGRAFÍA")
-    print("Desarrollado para análisis de cifrado César")
-    print()
-    
-    # Crear analizador
+    mensaje_interceptado = "Fulswrjudild XGS"
     analizador = CriptoanalisisCesar()
     
     # Analizar mensaje
     resultado = analizador.analizar_mensaje(mensaje_interceptado)
-    
-    print("\n" + "=" * 80)
-    print("📋 RESUMEN DEL ANÁLISIS")
-    print("=" * 80)
     print(f"🔤 Mensaje cifrado interceptado: {mensaje_interceptado}")
     print(f"🔑 Corrimiento más probable: {resultado['corrimiento']}")
     print(f"📝 Mensaje descifrado: {resultado['mensaje']}")
-    print(f"🎯 Método de interceptación: Canal encubierto ICMP")
-    print(f"📊 Algoritmo de análisis: Frecuencias + Palabras comunes")
-    print("=" * 80)
-
 if __name__ == "__main__":
     main()
